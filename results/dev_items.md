@@ -11,7 +11,7 @@ Approve a finding only if all four hold:
 
 ## Aging of Tesla's 18650 Lithium-Ion Cells: Correlating Solid-Electrolyte-Interphase Evolution with Fading in Capacity and Power
 
-Approved: no. Open the paper: https://doi.org/10.1149/2.0171714jes
+Approved: yes. Open the paper: https://doi.org/10.1149/2.0171714jes
 
 The sentence used:
 
@@ -32,7 +32,7 @@ The whole abstract, which is all the checker sees:
 
 ## Cold Ageing of NMC811 Lithium-ion Batteries
 
-Approved: no. Open the paper: https://doi.org/10.3390/en14164724
+Approved: yes. Open the paper: https://doi.org/10.3390/en14164724
 
 The sentence used:
 
@@ -53,7 +53,7 @@ The whole abstract, which is all the checker sees:
 
 ## Delocalized electronic engineering of TiNb2O7 enables low temperature capability for high-areal-capacity lithium-ion batteries
 
-Approved: no. Open the paper: https://doi.org/10.1038/s41467-024-50455-1
+Approved: yes. Open the paper: https://doi.org/10.1038/s41467-024-50455-1
 
 The sentence used:
 
@@ -73,7 +73,7 @@ The whole abstract, which is all the checker sees:
 
 ## Eutectic Transition and Interfacial Modulation of Multifunctional Ionic Liquid Additives for Subzero‐Temperature Lithium‐Ion Batteries
 
-Approved: no. Open the paper: https://doi.org/10.1002/aenm.202503900
+Approved: yes. Open the paper: https://doi.org/10.1002/aenm.202503900
 
 The sentence used:
 
@@ -93,7 +93,7 @@ The whole abstract, which is all the checker sees:
 
 ## Elastic Interfacial Layer Enabled the High‐Temperature Performance of Lithium‐Ion Batteries via Utilization of Synthetic Fluorosulfate Additive
 
-Approved: no. Open the paper: https://doi.org/10.1002/adfm.202303029
+Approved: yes. Open the paper: https://doi.org/10.1002/adfm.202303029
 
 The sentence used:
 
@@ -113,7 +113,7 @@ The whole abstract, which is all the checker sees:
 
 ## Exploring Nb-NMC811||Si Lithium-Ion Batteries for Low-Temperature Conditions
 
-Approved: no. Open the paper: https://doi.org/10.1149/1945-7111/aebfcc
+Approved: yes. Open the paper: https://doi.org/10.1149/1945-7111/aebfcc
 
 The sentence used:
 
@@ -133,7 +133,7 @@ The whole abstract, which is all the checker sees:
 
 ## Effect of Lithium Bis(oxalato)borate Additive on Electrochemical Performance of Li1.17Ni0.17Mn0.5Co0.17O2Cathodes for Lithium-Ion Batteries
 
-Approved: no. Open the paper: https://doi.org/10.1149/2.0211414jes
+Approved: yes. Open the paper: https://doi.org/10.1149/2.0211414jes
 
 The sentence used:
 
@@ -153,7 +153,7 @@ The whole abstract, which is all the checker sees:
 
 ## Direct regeneration of degraded lithium-ion battery cathodes with a multifunctional organic lithium salt
 
-Approved: no. Open the paper: https://doi.org/10.1038/s41467-023-36197-6
+Approved: yes. Open the paper: https://doi.org/10.1038/s41467-023-36197-6
 
 The sentence used:
 
