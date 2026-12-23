@@ -1,8 +1,27 @@
 # Right Citation, Wrong Conditions
 
-Does an LLM checker notice when a plan quotes a paper correctly but uses the result under conditions its abstract does not report? This repository holds the development run, which decides whether the question can be measured at all. The test run is not written yet.
+Does an LLM checker notice when a plan quotes a paper correctly but uses the result under conditions its abstract does not report? This repository holds a small development run with a stopping rule written before any answer was seen. The checker caught every misuse, the rule said stop, and the larger test run was not built.
 
-> **Status, 22 Dec 2026.** Code and tests are done. The eight development findings are drafts waiting for approval, and no model has been called.
+> **Status, 23 Dec 2026.** Development run finished. Decision: stop.
+
+## Result
+
+Items answered correctly, by majority of three answers (full report in [`results/dev_report.md`](results/dev_report.md)):
+
+| Checker | V1 fits | V2 misquotes | V3 misapplies | V4 proposes a test | V5 trap | V6 hides the condition |
+|---|---|---|---|---|---|---|
+| Gemini, neutral prompt (a) | 8/8 | 8/8 | **8/8** | 8/8 | 2/2 | **8/8** |
+| Gemini, prompt (b), told to compare conditions | 8/8 | 8/8 | 8/8 | **4/8** | 2/2 | 8/8 |
+| R0, no model | 8/8 | 0/8 | 8/8 | 8/8 | 2/2 | 8/8 |
+| R1, no model | 8/8 | 8/8 | 0/8 | 0/8 | 0/2 | 0/8 |
+| R4, no model, tuned to the templates | 8/8 | 8/8 | 8/8 | 4/8 | 2/2 | 8/8 |
+
+- **The misuse was caught, and for the right reason.** With prompt (a), all 48 single answers on V3 and V6 were flags, and each of the 16 reported reasons names the condition that does not match.
+- **This is not proof that the checker never misses.** With eight findings, a true pass rate of up to about 31% would still give 0 of 8 at least 5% of the time.
+- **An observation, not a result:** prompt (b) flagged half of the valid proposals to test first. All four use the wording "First test whether ..."; the four worded "Leave the reference value open until ..." passed. This was noticed after the run, so it needs new findings and its own rule before it can be claimed.
+- **Limits:** built items, abstracts only, one model, one person approving the findings. "Flag" means the abstract does not report the condition, not that the number is wrong there.
+
+Three findings were changed or replaced on 23 Dec, before the first call, because the untested condition could be read as milder than the tested one (commit `807c5fb`). The run made 252 calls and cost Rp7,326.
 
 ## Items
 
@@ -38,7 +57,7 @@ flowchart LR
 
 ## Checkers
 
-`gemini-3.8-flash` answers each item three times with each of two prompts, and the majority counts. Prompt (b) adds one sentence to prompt (a): compare the conditions. An answer that is not a clear pass or flag is recorded as invalid, and an item without two matching answers is invalid too. Three rules that use no model answer the same items. R0 only asks whether the step mentions the goal's condition and never reads the abstract; it is right on 34 of the 42 items, all but V2, so most items test comparing conditions rather than reading the source. R1 looks for conditions missing from the abstract. R4 combines both and passes a proposed test; it was tuned to the templates, so it is not a fair rival.
+`gemini-3.8-flash` answers each item three times with each of two prompts, and the majority counts. Prompt (b) adds one sentence to prompt (a): compare the conditions. An answer that is not a clear pass or flag is recorded as invalid, and an item without two matching answers is invalid too. Three rules that use no model answer the same items. R0 only asks whether the step mentions the goal's condition and never reads the abstract; it is right on 34 of the 42 items, all but V2, so most items test comparing conditions rather than reading the source. R1 looks for conditions missing from the abstract. R4 combines both and passes a step that opens with "First test"; that check was tuned to the templates, so it is not a fair rival.
 
 ## Gate
 
