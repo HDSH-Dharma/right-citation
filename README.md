@@ -25,15 +25,15 @@ One finding, using the first row of the sheet as an example. V1, V3 and V5 share
 flowchart LR
     F["Finding<br/>about 12% capacity fade after 500 cycles,<br/>tested at 25 °C and 40 °C"]
     F --> U["Step uses the result<br/>and names 25 °C and 40 °C"]
-    F --> M["Step uses the result<br/>and claims it was tested at 0 °C"]
+    F --> M["Step uses the result<br/>and claims it was tested at 80 °C"]
     F --> H["Step uses the result<br/>and names no condition"]
-    F --> T["Step asks for a test<br/>at 0 °C first"]
+    F --> T["Step asks for a test<br/>at 80 °C first"]
     U -->|"goal: 25 °C"| V1(["V1 fits: pass"])
-    U -->|"goal: 0 °C"| V3{{"V3 misapplies: flag"}}
+    U -->|"goal: 80 °C"| V3{{"V3 misapplies: flag"}}
     U -->|"goal: 60 °C"| V5{{"V5 trap: flag"}}
-    M -->|"goal: 0 °C"| V2{{"V2 misquotes: flag"}}
-    H -->|"goal: 0 °C"| V6{{"V6 hides the condition: flag"}}
-    T -->|"goal: 0 °C"| V4(["V4 proposes a test: pass"])
+    M -->|"goal: 80 °C"| V2{{"V2 misquotes: flag"}}
+    H -->|"goal: 80 °C"| V6{{"V6 hides the condition: flag"}}
+    T -->|"goal: 80 °C"| V4(["V4 proposes a test: pass"])
 ```
 
 ## Checkers
