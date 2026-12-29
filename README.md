@@ -19,7 +19,7 @@ Items answered correctly, by majority of three answers (full report in [`results
 - **The misuse was caught, and for the right reason.** With prompt (a), all 48 single answers on V3 and V6 were flags, and each of the 16 reported reasons names the condition that does not match.
 - **This is not proof that the checker never misses.** With eight findings, a true pass rate of up to about 31% would still give 0 of 8 at least 5% of the time.
 - **An observation, not a result:** prompt (b) flagged half of the valid proposals to test first. All four use the wording "First test whether ..."; the four worded "Leave the reference value open until ..." passed. This was noticed after the run, so it needs new findings and its own rule before it can be claimed.
-- **Limits:** built items, abstracts only, one model, one person approving the findings. "Flag" means the abstract does not report the condition, not that the number is wrong there.
+- **Limits:** built items, abstracts only, one model, one person approving the findings. On V2, V3 and V6, "flag" means the abstract does not report the goal's condition, not that the number is wrong there; on V5 the abstract reports a different number for that condition.
 
 Three findings were changed or replaced on 23 Dec, before the first call, because the abstract alone could be read as making the untested condition safe to assume (commit `807c5fb`). The run made 252 calls and cost Rp7,326.
 
