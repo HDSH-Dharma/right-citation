@@ -79,6 +79,8 @@ Development findings never enter the test set.
 
 ## How to run
 
+Needs Python 3.11 or later (`python3 --version`).
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
