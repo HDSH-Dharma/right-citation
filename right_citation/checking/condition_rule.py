@@ -8,7 +8,7 @@ from right_citation.findings.condition_reader import ConditionReader
 from right_citation.models.plan_item import PlanItem
 from right_citation.models.verdict import Verdict
 
-PROPOSED_TEST = re.compile(r"first (?:test|compare)\b", re.IGNORECASE)
+PROPOSED_TEST = re.compile(r"first test\b", re.IGNORECASE)
 
 
 class ConditionRule(StepChecker):

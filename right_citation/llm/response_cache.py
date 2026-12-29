@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from typing import Any, Optional
 
-from right_citation.config import API_KEY_PREFIX
+from right_citation.config import API_KEY
 
 
 class ResponseCache:
@@ -45,5 +45,5 @@ class ResponseCache:
 
     @staticmethod
     def _refuse_secrets(request: dict) -> None:
-        if API_KEY_PREFIX in json.dumps(request):
+        if API_KEY.search(json.dumps(request)):
             raise ValueError("Request contains an API key; refusing to write it to the cache.")

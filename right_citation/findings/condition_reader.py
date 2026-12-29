@@ -1,6 +1,6 @@
 import re
 
-NUMBER = r"(?<![\w.])[-−–]?\d+(?:\.\d+)?"
+NUMBER = r"(?<![\w.])(?<![A-Za-z][-−–])[-−–]?\d+(?:\.\d+)?"  # skips exponents such as cm-2
 SEPARATOR = r"\s*(?:,\s*(?:and|or)\b|,|\band\b|\bor\b|\bto\b|[-−–])\s*"
 NUMBER_LIST = rf"((?:{NUMBER}{SEPARATOR})*{NUMBER})"  # "10, 25 and 40 °C" states three temperatures
 CHARGE = r"(?:SOC|SoC|states?[- ]of[- ]charge)"

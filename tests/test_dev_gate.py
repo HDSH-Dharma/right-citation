@@ -18,7 +18,7 @@ def decide(findings, v3_passes, v6_passes, v1_passes=None, v2_passes=0, other="f
 
 
 def expected_first_look(v3_passes, v6_passes):
-    """The table in KEBUTUHAN.md, section 6, written out again."""
+    """The table under Gate in README.md, for 8 findings, written out again."""
     if v3_passes >= 2:
         return Decision.USE_V3
     if v6_passes >= 2:

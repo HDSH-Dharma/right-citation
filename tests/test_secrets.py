@@ -1,9 +1,9 @@
-"""Fails if any file git would track contains a Google API key prefix."""
+"""Fails if any file git would track contains a Google API key."""
 import subprocess
 import unittest
 from pathlib import Path
 
-from right_citation.config import API_KEY_PREFIX, ROOT
+from right_citation.config import API_KEY, ROOT
 
 SKIPPED_PARTS = {".git", ".venv", "__pycache__"}
 
@@ -21,14 +21,14 @@ def tracked_files() -> list[Path]:
 
 class SecretsTest(unittest.TestCase):
     def test_env_file_is_ignored(self):
-        result = subprocess.run(["git", "check-ignore", ".env"], cwd=ROOT, capture_output=True)
-        self.assertEqual(result.returncode, 0, ".env must be listed in .gitignore")
+        ignored = (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+        self.assertIn(".env", ignored, ".env must be listed in .gitignore")
 
     def test_no_tracked_file_holds_an_api_key(self):
         for path in tracked_files():
             if path.is_file():
                 text = path.read_bytes().decode("utf-8", errors="ignore")
-                self.assertNotIn(API_KEY_PREFIX, text, str(path.relative_to(ROOT)))
+                self.assertIsNone(API_KEY.search(text), str(path.relative_to(ROOT)))
 
 
 if __name__ == "__main__":

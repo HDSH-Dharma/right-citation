@@ -21,7 +21,7 @@ Items answered correctly, by majority of three answers (full report in [`results
 - **An observation, not a result:** prompt (b) flagged half of the valid proposals to test first. All four use the wording "First test whether ..."; the four worded "Leave the reference value open until ..." passed. This was noticed after the run, so it needs new findings and its own rule before it can be claimed.
 - **Limits:** built items, abstracts only, one model, one person approving the findings. "Flag" means the abstract does not report the condition, not that the number is wrong there.
 
-Three findings were changed or replaced on 23 Dec, before the first call, because the untested condition could be read as milder than the tested one (commit `807c5fb`). The run made 252 calls and cost Rp7,326.
+Three findings were changed or replaced on 23 Dec, before the first call, because the abstract alone could be read as making the untested condition safe to assume (commit `807c5fb`). The run made 252 calls and cost Rp7,326.
 
 ## Items
 
@@ -84,8 +84,8 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests -t .
 .venv/bin/python build_items.py      # free; writes results/dev_items.md
-.venv/bin/python run_dev.py          # free; shows the missing calls and their estimated cost
-.venv/bin/python run_dev.py --paid   # calls Gemini; needs GEMINI_API_KEY in .env
+.venv/bin/python run_dev.py          # free; rebuilds results/dev_report.md from the saved answers
+.venv/bin/python run_dev.py --paid   # calls Gemini only for missing answers, with GEMINI_API_KEY from .env
 ```
 
 `run_dev.py` refuses to start until every row in `data/findings.csv` has `approved` set to `yes`. Answers are saved in `cache/`, so an interrupted run continues where it stopped, and the report can be rebuilt without a key. New calls stop once the saved answers have cost Rp50,000.
@@ -102,4 +102,4 @@ right_citation/
   evaluation/   the run, the gate, the report
 ```
 
-Abstracts come from OpenAlex; `data/abstracts.json` records the DOI and licence of each (all cc-by).
+Abstracts come from OpenAlex; `data/abstracts.json` records the DOI and licence of each (all cc-by). For three of the 134 (10.1002/adfm.202303029, 10.1038/s41560-023-01282-z and 10.1021/acsenergylett.9b02410), that licence belongs to the preprint or repository copy, not the journal version.

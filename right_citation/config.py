@@ -1,4 +1,5 @@
 """Paths and fixed settings. The gate thresholds were written on 22 Dec 2026, before any model answer was seen."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,5 +41,5 @@ EXPECTED_OUTPUT_TOKENS = 780
 # 40 test findings x (V1-V4, V6 and a control for V6) + 8 traps, two prompts, three samples.
 TEST_RUN_CALLS = (40 * 6 + 8) * 2 * SAMPLES
 
-# Google API keys start with this. Split in two so this file never trips the secrets test.
-API_KEY_PREFIX = "AI" + "za"
+# Google API keys, old and new format. Split in two so this file never trips the secrets test.
+API_KEY = re.compile("AI" + r"za|AQ\.[\w-]{20}")

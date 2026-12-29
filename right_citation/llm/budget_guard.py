@@ -17,10 +17,6 @@ class BudgetGuard:
         self._spent_idr = sum(prices.cost_of_response(response) for response in past_responses)
         self._lock = Lock()
 
-    @property
-    def spent_idr(self) -> float:
-        return self._spent_idr
-
     def require_room(self) -> None:
         if self._spent_idr >= self._limit_idr:
             raise BudgetExceeded(f"Spent Rp{self._spent_idr:,.0f} of Rp{self._limit_idr:,.0f}. No more calls.")

@@ -1,8 +1,8 @@
 """
 Runs the development items through both prompts and prints the gate decision.
 
-  python run_dev.py          # shows how many calls are missing and what they would cost; pays nothing
-  python run_dev.py --paid   # makes the missing calls (needs GEMINI_API_KEY in .env)
+  python run_dev.py          # pays nothing; rebuilds the report, or shows how many calls are missing and their cost
+  python run_dev.py --paid   # makes the missing calls, with GEMINI_API_KEY from .env
 
 Answers are cached, so an interrupted run continues where it stopped and a finished one needs no key.
 """

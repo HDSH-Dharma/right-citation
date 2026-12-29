@@ -14,6 +14,7 @@ class ConditionReaderTest(unittest.TestCase):
     def test_lists_and_ranges_give_every_value(self):
         self.assert_reads("10, 25, and 40 °C", "temperature", 10, 25, 40)
         self.assert_reads("a range of 10−35 °C", "temperature", 10, 35)
+        self.assert_reads("10 mg cm-2 and -30 °C", "temperature", -30)
 
     def test_rates(self):
         self.assert_reads("at C/2", "c_rate", 0.5)
